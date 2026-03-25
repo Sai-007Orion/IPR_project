@@ -11,6 +11,7 @@ export class Transcript {
 
   add(text, source = 'speech') {
     if (!text?.trim()) return;
+    this.clearInterim(); // Ensure no interim artifacts remain
     const msg = { text: text.trim(), source, time: new Date() };
     this.messages.push(msg);
 
@@ -30,11 +31,46 @@ export class Transcript {
     return msg;
   }
 
+  /**
+   * Show live text that updates as the person speaks
+   */
+  setInterim(text, source = 'speech') {
+    if (!text?.trim()) {
+      this.clearInterim();
+      return;
+    }
+
+    if (this.emptyEl) this.emptyEl.style.display = 'none';
+
+    let el = document.getElementById('transcript-interim-msg');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'transcript-interim-msg';
+      el.className = `transcript-msg ${source} interim`;
+      this.messagesEl.appendChild(el);
+    }
+
+    el.innerHTML = `
+      <div class="transcript-msg-source">${this._sourceLabel(source)} (listening…)</div>
+      <div class="transcript-msg-content">${this._escHtml(text)}<span class="typing-cursor">|</span></div>
+    `;
+    
+    this._scrollToBottom();
+  }
+
+  clearInterim() {
+    const el = document.getElementById('transcript-interim-msg');
+    if (el) el.remove();
+    if (this.messages.length === 0 && this.emptyEl) {
+      this.emptyEl.style.display = '';
+    }
+  }
+
   clear() {
     this.messages = [];
     this.messagesEl.innerHTML = '';
     if (this.emptyEl) this.emptyEl.style.display = '';
-    this.messagesEl.appendChild(this.emptyEl);
+    if (this.emptyEl) this.messagesEl.appendChild(this.emptyEl);
   }
 
   export() {

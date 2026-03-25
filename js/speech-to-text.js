@@ -26,7 +26,11 @@ export class SpeechToText {
 
   start() {
     if (!this._supported) {
-      this.onError(new Error('Speech Recognition not supported in this browser. Please use Chrome.'));
+      this.onError(new Error('Speech Recognition not supported in this browser. Please use Chrome or Edge.'));
+      return;
+    }
+    if (!window.isSecureContext) {
+      this.onError(new Error('Speech recognition requires a secure context (localhost or HTTPS).'));
       return;
     }
     if (this.isRunning) return;
@@ -35,6 +39,7 @@ export class SpeechToText {
       this._recognition.start();
     } catch(e) {
       console.warn('Recognition start error:', e);
+      this.onError(e);
     }
   }
 
@@ -80,9 +85,18 @@ export class SpeechToText {
 
     r.onerror = (event) => {
       console.warn('STT error:', event.error);
+      this.isRunning = false; // Stop trying to restart on critical errors
       if (event.error === 'no-speech') return; // benign — just restart
       if (event.error === 'aborted') return;
-      this.onError(new Error(`Speech recognition error: ${event.error}`));
+
+      let msg = `Speech recognition error: ${event.error}`;
+      if (event.error === 'not-allowed') {
+        msg = 'Microphone access denied. Please click the icon in the address bar to allow microphone access and ensure you are using localhost or HTTPS.';
+      } else if (event.error === 'service-not-allowed') {
+        msg = 'Speech recognition service is not allowed. Check your network or firewall.';
+      }
+
+      this.onError(new Error(msg));
     };
 
     r.onend = () => {

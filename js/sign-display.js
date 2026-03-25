@@ -1,9 +1,7 @@
 // ════════════════════════════════════════════════════════════
 //  sign-display.js — ASL finger-spelling display module
-//  Renders animated hand-sign SVGs letter by letter
+//  Renders hand-sign images letter by letter from assets/
 // ════════════════════════════════════════════════════════════
-
-import { ASL_SIGNS } from './asl-signs.js';
 
 export class SignDisplay {
   constructor({
@@ -16,18 +14,18 @@ export class SignDisplay {
     idleEl,
     signStatusEl
   } = {}) {
-    this.handDisplayEl  = handDisplayEl;
-    this.letterLabelEl  = letterLabelEl;
-    this.wordDisplayEl  = wordDisplayEl;
+    this.handDisplayEl = handDisplayEl;
+    this.letterLabelEl = letterLabelEl;
+    this.wordDisplayEl = wordDisplayEl;
     this.progressFillEl = progressFillEl;
-    this.fullTextEl     = fullTextEl;
-    this.activeEl       = activeEl;
-    this.idleEl         = idleEl;
-    this.signStatusEl   = signStatusEl;
+    this.fullTextEl = fullTextEl;
+    this.activeEl = activeEl;
+    this.idleEl = idleEl;
+    this.signStatusEl = signStatusEl;
 
-    this.speed    = 600;   // ms per letter
-    this.queue    = [];
-    this._timer   = null;
+    this.speed = 600;   // ms per letter
+    this.queue = [];
+    this._timer = null;
     this._running = false;
   }
 
@@ -62,7 +60,7 @@ export class SignDisplay {
 
   stop() {
     clearTimeout(this._timer);
-    this.queue   = [];
+    this.queue = [];
     this._running = false;
     this._showIdle();
   }
@@ -91,12 +89,24 @@ export class SignDisplay {
   }
 
   _renderLetter(char, word) {
-    const svgData = ASL_SIGNS[char] || ASL_SIGNS['?'];
-
-    // Animate: remove old, insert new
-    this.handDisplayEl.innerHTML = '';
-    const svgEl = this._createSVG(char);
-    this.handDisplayEl.appendChild(svgEl);
+    // Only A-Z are supported as image files
+    if (this.handDisplayEl) {
+      if (/^[A-Z]$/.test(char)) {
+        this.handDisplayEl.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = `assets/${char}.png`;
+        img.alt = `ASL sign for ${char}`;
+        img.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block;';
+        this.handDisplayEl.appendChild(img);
+      } else {
+        // Fallback for digits / unsupported chars
+        this.handDisplayEl.innerHTML = `
+          <svg width="100%" height="100%" viewBox="0 0 100 100">
+            <text x="50" y="65" text-anchor="middle" font-size="60"
+                  fill="rgba(255,255,255,0.4)">${char}</text>
+          </svg>`;
+      }
+    }
 
     if (this.letterLabelEl) this.letterLabelEl.textContent = char;
     if (this.wordDisplayEl) {
@@ -110,9 +120,9 @@ export class SignDisplay {
     }
 
     // Update progress
-    const total   = [...word].length;
+    const total = [...word].length;
     const current = word.indexOf(char);
-    const pct     = total > 1 ? ((current + 1) / total) * 100 : 100;
+    const pct = total > 1 ? ((current + 1) / total) * 100 : 100;
     if (this.progressFillEl) this.progressFillEl.style.width = `${pct}%`;
   }
 
@@ -120,49 +130,33 @@ export class SignDisplay {
     if (this.handDisplayEl) {
       this.handDisplayEl.innerHTML = `
         <svg width="80" height="80" viewBox="0 0 100 100">
-          <text x="50" y="65" text-anchor="middle" font-size="60" fill="rgba(255,255,255,0.15)">·</text>
+          <rect x="20" y="48" width="60" height="4" rx="2" fill="rgba(0,0,0,0.3)" />
         </svg>`;
     }
-    if (this.letterLabelEl) this.letterLabelEl.textContent = '·';
+    if (this.letterLabelEl) this.letterLabelEl.textContent = '—';
     if (this.wordDisplayEl) this.wordDisplayEl.textContent = word || '';
     if (this.progressFillEl) this.progressFillEl.style.width = '0%';
   }
 
   _showActive() {
     if (this.activeEl) this.activeEl.style.display = '';
-    if (this.idleEl)   this.idleEl.style.display   = 'none';
+    if (this.idleEl) this.idleEl.style.display = 'none';
     if (this.signStatusEl) {
       this.signStatusEl.textContent = 'Signing';
-      this.signStatusEl.className   = 'badge badge-speaking';
+      this.signStatusEl.className = 'badge badge-speaking';
     }
   }
 
   _showIdle() {
     if (this.activeEl) this.activeEl.style.display = 'none';
-    if (this.idleEl)   this.idleEl.style.display   = '';
+    if (this.idleEl) this.idleEl.style.display = '';
     if (this.signStatusEl) {
       this.signStatusEl.textContent = 'Idle';
-      this.signStatusEl.className   = 'badge badge-active';
+      this.signStatusEl.className = 'badge badge-active';
     }
   }
 
   _updateFullText(text) {
     if (this.fullTextEl) this.fullTextEl.textContent = text;
-  }
-
-  /**
-   * Creates an SVG element representing the ASL hand shape for a letter
-   * Uses a schematic hand with finger positions derived from ASL data
-   */
-  _createSVG(char) {
-    const wrapper = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    wrapper.setAttribute('viewBox', '0 0 100 120');
-    wrapper.setAttribute('width', '100%');
-    wrapper.setAttribute('height', '100%');
-    wrapper.style.display = 'block';
-
-    const d = ASL_SIGNS[char] || ASL_SIGNS['?'];
-    wrapper.innerHTML = d;
-    return wrapper;
   }
 }

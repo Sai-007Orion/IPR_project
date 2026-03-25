@@ -7,7 +7,7 @@ import { TextToSpeech }       from './text-to-speech.js';
 import { SignDisplay }         from './sign-display.js';
 import { GestureRecognition }  from './gesture-recognition.js';
 import { Transcript }          from './transcript.js';
-import { ASL_SIGNS, ASL_GRID_LETTERS } from './asl-signs.js';
+import { ASL_GRID_LETTERS } from './asl-signs.js';
 
 // ─── State ────────────────────────────────────────────────
 const state = {
@@ -109,9 +109,12 @@ const stt = new SpeechToText({
   onInterim: (text) => {
     dom.interimText.textContent = text;
     dom.interimDisplay.classList.add('active');
+    dom.interimDisplay.style.display = 'flex';
+    transcript.setInterim(text, 'speech');
   },
   onFinal: (text) => {
     dom.interimText.textContent = text;
+    dom.interimDisplay.classList.remove('active');
     transcript.add(text, 'speech');
     signDisplay.displayText(text);
     setStatus('Signing…', 'active');
@@ -122,9 +125,11 @@ const stt = new SpeechToText({
     dom.btnMic.classList.remove('inactive');
     dom.btnMic.querySelector('.icon-on').style.display = '';
     dom.btnMic.querySelector('.icon-off').style.display = 'none';
-    // Show waveform
+    // Show waveform & interim feedback
     dom.waveformContainer.style.display = 'flex';
-    dom.interimDisplay.style.display = 'none';
+    dom.interimDisplay.style.display = 'flex';
+    dom.interimText.textContent = '…';
+    dom.interimDisplay.classList.remove('active');
     // Highlight camera panel
     $('panel-sign-display').classList.add('panel-active');
   },
@@ -135,12 +140,22 @@ const stt = new SpeechToText({
     dom.interimText.textContent = 'Press mic and start speaking…';
     // Hide waveform
     dom.waveformContainer.style.display = 'none';
-    dom.interimDisplay.style.display = '';
+    dom.interimDisplay.style.display = 'flex';
+    transcript.clearInterim();
     $('panel-sign-display').classList.remove('panel-active');
   },
   onError: (err) => {
     showToast(err.message, 'error');
     setStatus('Error', 'error');
+
+    state.micActive = false;
+    dom.btnMic.classList.remove('active', 'active-mic');
+    dom.btnMic.setAttribute('aria-pressed', 'false');
+    dom.btnMic.querySelector('.icon-on').style.display = '';
+    dom.btnMic.querySelector('.icon-off').style.display = 'none';
+    dom.waveformContainer.style.display = 'none';
+    dom.interimDisplay.style.display = 'flex';
+    transcript.clearInterim();
   }
 });
 
@@ -472,12 +487,14 @@ function buildAslGrid() {
   ASL_GRID_LETTERS.forEach(letter => {
     const cell = document.createElement('div');
     cell.className = 'asl-cell';
+
     cell.innerHTML = `
-      <svg class="asl-cell-sign" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-        ${ASL_SIGNS[letter] || ''}
-      </svg>
+      <div class="asl-cell-sign">
+        <img src="assets/${letter}.png" alt="ASL sign for ${letter}" />
+      </div>
       <span class="asl-cell-label">${letter}</span>
     `;
+
     cell.addEventListener('click', () => {
       signDisplay.displayText(letter);
       showToast(`Showing sign for "${letter}"`, 'info');

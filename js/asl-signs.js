@@ -1,135 +1,353 @@
 // ════════════════════════════════════════════════════════════
-//  asl-signs.js — High-Fidelity Hand Silhouette SVGs
-//  Each sign uses a single continuous <path> for the hand outline
-//  with internal stroke lines for finger separation.
+//  asl-signs.js  —  High-fidelity line-art ASL hand signs
+//  Style: white fill · dark stroke · rounded anatomical detail
 // ════════════════════════════════════════════════════════════
 
-const DEFS = `<defs>
-  <linearGradient id="hg" x1="0%" y1="0%" x2="0%" y2="100%">
-    <stop offset="0%" stop-color="#c4b5fd"/>
-    <stop offset="100%" stop-color="#3b82f6"/>
-  </linearGradient>
-  <linearGradient id="hg-gold" x1="0%" y1="0%" x2="0%" y2="100%">
-    <stop offset="0%" stop-color="#fbbf24"/>
-    <stop offset="100%" stop-color="#f59e0b"/>
-  </linearGradient>
-  <filter id="glow">
-    <feGaussianBlur stdDeviation="2" result="blur"/>
-    <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-  </filter>
-  <filter id="ds">
-    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.5"/>
-  </filter>
-</defs>`;
+const sw = 'stroke="#222" fill="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"';
+const ln = 'stroke="#222" fill="none"  stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"';
+const th = 'stroke="#222" fill="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"';
 
-const STROKE_COLOR = "rgba(255,255,255,0.3)";
+function svg(content) {
+  return `<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">${content}</svg>`;
+}
 
 export const ASL_SIGNS = {
 
-'A': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L65,115 C72,115 78,110 78,102 L78,65 C78,58 72,52 65,52 L62,52 L62,45 C62,40 58,36 53,36 C48,36 44,40 44,45 L44,52 L42,52 L42,45 C42,40 38,36 33,36 C28,36 24,40 24,45 L24,65 L15,85 C12,92 18,100 25,100 L35,115 Z"/>` + 
-    `<path stroke="${STROKE_COLOR}" fill="none" d="M44,52 L44,85 M62,52 L62,85 M24,65 L44,65"/>` +
-    `<path stroke="${STROKE_COLOR}" fill="none" stroke-width="2" d="M15,85 L44,65"/>`,
+// ── A  fist, thumb rests on side ────────────────────────────
+'A': svg(`
+  <rect x="22" y="58" width="56" height="46" rx="14" ${sw}/>
+  <ellipse cx="34" cy="60" rx="9" ry="10" ${sw}/>
+  <ellipse cx="46" cy="58" rx="9" ry="10" ${sw}/>
+  <ellipse cx="58" cy="58" rx="9" ry="10" ${sw}/>
+  <ellipse cx="70" cy="60" rx="8" ry="9"  ${sw}/>
+  <line x1="34" y1="66" x2="34" y2="70" ${ln}/>
+  <line x1="46" y1="64" x2="46" y2="68" ${ln}/>
+  <line x1="58" y1="64" x2="58" y2="68" ${ln}/>
+  <line x1="70" y1="66" x2="70" y2="69" ${ln}/>
+  <rect x="12" y="62" width="18" height="26" rx="9" ${th}/>
+  <line x1="18" y1="72" x2="22" y2="72" stroke="#222" stroke-width="1.5" fill="none"/>
+`),
 
-'B': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,70 L78,70 L78,20 C78,15 74,11 69,11 C64,11 60,15 60,20 L60,70 L58,70 L58,15 C58,10 54,6 49,6 C44,6 40,10 40,15 L40,70 L38,70 L38,20 C38,15 34,11 29,11 C24,11 20,15 20,20 L20,70 L15,85 C12,92 18,100 25,100 L30,115 Z"/>` +
-    `<path stroke="${STROKE_COLOR}" fill="none" d="M40,70 L40,20 M60,70 L60,20 M78,70 L78,20 M15,85 Q30,95 50,85"/>`,
+// ── B  open palm, four fingers together, thumb tucked ───────
+'B': svg(`
+  <rect x="22" y="62" width="56" height="44" rx="14" ${sw}/>
+  <rect x="22" y="12" width="13" height="58" rx="6.5" ${sw}/>
+  <rect x="37" y="8"  width="13" height="60" rx="6.5" ${sw}/>
+  <rect x="52" y="10" width="13" height="58" rx="6.5" ${sw}/>
+  <rect x="67" y="14" width="11" height="54" rx="5.5" ${sw}/>
+  <line x1="28" y1="48" x2="28" y2="52" ${ln}/>
+  <line x1="43" y1="46" x2="43" y2="50" ${ln}/>
+  <line x1="58" y1="47" x2="58" y2="51" ${ln}/>
+  <line x1="72" y1="50" x2="72" y2="54" ${ln}/>
+  <path d="M22,86 Q14,86 14,80 Q14,74 22,74" ${ln}/>
+`),
 
-'C': DEFS + `<path filter="url(#ds)" fill="none" stroke="url(#hg)" stroke-width="14" stroke-linecap="round" d="M75,30 C60,15 30,15 20,35 C10,55 10,80 20,100 C30,120 60,120 75,105"/>`,
+// ── C  curved C shape ────────────────────────────────────────
+'C': svg(`
+  <path d="M76,22 Q30,22 30,64 Q30,106 76,106"
+        stroke="#222" fill="none" stroke-width="20" stroke-linecap="round"/>
+  <path d="M76,22 Q30,22 30,64 Q30,106 76,106"
+        stroke="white" fill="none" stroke-width="13" stroke-linecap="round"/>
+  <path d="M76,22 Q30,22 30,64 Q30,106 76,106"
+        stroke="#222" fill="none" stroke-width="2.8" stroke-linecap="round"/>
+`),
 
-'D': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M45,115 L65,115 C72,115 78,111 78,105 L78,80 C85,75 88,65 85,55 C82,45 72,42 65,48 L65,15 C65,10 61,6 56,6 C51,6 47,10 47,15 L47,60 C42,55 35,55 30,60 C25,65 25,75 30,80 L35,115 Z"/>` +
-    `<circle stroke="${STROKE_COLOR}" fill="none" cx="55" cy="72" r="10"/>`,
+// ── D  index up, others make circle with thumb ───────────────
+'D': svg(`
+  <rect x="22" y="62" width="56" height="46" rx="14" ${sw}/>
+  <rect x="22" y="12" width="13" height="58" rx="6.5" ${sw}/>
+  <line x1="28" y1="46" x2="28" y2="50" ${ln}/>
+  <ellipse cx="46" cy="68" rx="10" ry="8"  ${sw}/>
+  <ellipse cx="58" cy="66" rx="10" ry="8"  ${sw}/>
+  <ellipse cx="69" cy="68" rx="9"  ry="8"  ${sw}/>
+  <path d="M22,94 Q10,80 20,66 Q30,54 35,66" stroke="#222" fill="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+`),
 
-'E': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,65 L76,65 L76,40 C76,35 72,31 67,31 C62,31 58,35 58,40 L58,65 L54,65 L54,35 C54,30 50,26 45,26 C40,26 36,30 36,35 L36,65 L32,65 L32,40 C32,35 28,31 23,31 C18,31 14,35 14,40 L14,105 C14,111 18,115 24,115 L30,115 Z"/>` +
-    `<path stroke="${STROKE_COLOR}" fill="none" d="M14,65 Q47,80 80,65"/>`,
+// ── E  all fingers curled, knuckles up ───────────────────────
+'E': svg(`
+  <rect x="20" y="64" width="60" height="44" rx="14" ${sw}/>
+  <rect x="22" y="48" width="56" height="24" rx="10" ${sw}/>
+  <path d="M25,48 Q25,32 34,32 Q43,32 43,48" ${sw}/>
+  <path d="M38,46 Q38,28 48,28 Q58,28 58,46" ${sw}/>
+  <path d="M52,47 Q52,30 61,30 Q70,30 70,47" ${sw}/>
+  <path d="M65,50 Q65,36 73,36 Q80,36 80,50" ${sw}/>
+  <rect x="20" y="78" width="36" height="13" rx="6" ${sw}/>
+`),
 
-'F': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M45,115 L70,115 C76,115 80,111 80,105 L80,65 L77,65 L77,20 C77,15 73,11 68,11 C63,11 59,15 59,20 L59,65 L56,65 L56,15 C56,10 52,6 47,6 C42,6 38,10 38,15 L38,65 C32,65 28,68 25,72 C22,76 22,82 25,86 C28,90 32,92 36,92 L40,92 L45,115 Z"/>` +
-    `<circle stroke="${STROKE_COLOR}" fill="none" cx="34" cy="78" r="10"/>`,
+// ── F  index+thumb circle, middle/ring/pinky up ──────────────
+'F': svg(`
+  <rect x="22" y="64" width="56" height="44" rx="14" ${sw}/>
+  <rect x="42" y="10" width="13" height="58" rx="6.5" ${sw}/>
+  <rect x="57" y="12" width="13" height="56" rx="6.5" ${sw}/>
+  <rect x="72" y="16" width="11" height="52" rx="5.5" ${sw}/>
+  <line x1="48" y1="44" x2="48" y2="48" ${ln}/>
+  <line x1="63" y1="45" x2="63" y2="49" ${ln}/>
+  <ellipse cx="32" cy="72" rx="11" ry="10" ${sw}/>
+  <path d="M20,80 Q16,66 24,62" stroke="#222" fill="white" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="29" cy="68" r="4" fill="#f0f0f0" stroke="#222" stroke-width="2"/>
+`),
 
-'G': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M25,115 L55,115 C61,115 65,111 65,105 L65,85 L90,85 C94,85 96,82 96,78 C96,74 94,71 90,71 L65,71 L65,60 C65,56 61,52 56,52 C51,52 47,56 47,60 L47,71 L30,71 C25,71 20,75 16,80 L16,105 C16,111 20,115 26,115 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="65" x2="90" y1="78" y2="78"/>`,
+// ── G  index pointing right, thumb parallel ──────────────────
+'G': svg(`
+  <rect x="14" y="62" width="44" height="44" rx="14" ${sw}/>
+  <ellipse cx="28" cy="63" rx="10" ry="9" ${sw}/>
+  <ellipse cx="42" cy="62" rx="10" ry="9" ${sw}/>
+  <rect x="44" y="50" width="48" height="14" rx="7" ${sw}/>
+  <rect x="36" y="66" width="38" height="13" rx="6.5" ${sw}/>
+  <line x1="84" y1="57" x2="86" y2="57" ${ln}/>
+`),
 
-'H': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M20,115 L50,115 C56,115 60,111 60,105 L60,85 L95,85 C98,85 100,81 100,77 C100,73 98,69 95,69 L60,69 L60,55 L95,55 C98,55 100,51 100,47 C100,43 98,39 95,39 L60,39 L60,30 C60,26 56,22 51,22 C46,22 42,26 42,30 L42,39 L35,39 C30,39 25,43 25,48 L15,105 C15,111 20,115 26,115 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="60" x2="95" y1="77" y2="77"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="60" x2="95" y1="47" y2="47"/>`,
+// ── H  two fingers pointing right ───────────────────────────
+'H': svg(`
+  <rect x="14" y="68" width="38" height="40" rx="12" ${sw}/>
+  <ellipse cx="28" cy="70" rx="9" ry="8" ${sw}/>
+  <rect x="36" y="46" width="56" height="13" rx="6.5" ${sw}/>
+  <rect x="36" y="62" width="56" height="13" rx="6.5" ${sw}/>
+  <path d="M14,88 Q8,88 8,82 Q8,76 14,76" ${ln}/>
+`),
 
-'I': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,72 L76,72 L76,15 C76,10 72,6 67,6 C62,6 58,10 58,15 L58,72 L54,72 L54,50 C54,45 50,41 45,41 C40,41 36,45 36,50 L36,72 L18,88 C15,92 20,100 28,100 L30,115 Z"/>` +
-    `<path stroke="${STROKE_COLOR}" fill="none" d="M58,72 L58,30 M45,72 L45,50"/>`,
+// ── I  pinky up, others fisted ──────────────────────────────
+'I': svg(`
+  <rect x="20" y="64" width="60" height="44" rx="14" ${sw}/>
+  <rect x="22" y="50" width="46" height="22" rx="9" ${sw}/>
+  <path d="M24,50 Q24,34 34,34 Q44,34 44,50" ${sw}/>
+  <path d="M38,48 Q38,30 48,30 Q58,30 58,48" ${sw}/>
+  <rect x="12" y="72" width="18" height="26" rx="9" ${th}/>
+  <rect x="64" y="12" width="13" height="56" rx="6.5" ${sw}/>
+  <line x1="70" y1="44" x2="70" y2="48" ${ln}/>
+`),
 
-'J': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,72 L76,72 L76,15 C76,10 72,6 67,6 C62,6 58,10 58,15 L58,72 L54,72 L54,50 C54,45 50,41 45,41 C40,41 36,45 36,50 L36,72 L18,88 C15,92 20,100 28,100 L30,115 Z"/>` +
-    `<path filter="url(#glow)" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5,3" fill="none" d="M70,15 C90,15 90,60 70,60"/>` +
-    `<polygon fill="#fbbf24" points="65,60 72,55 72,65"/>`,
+// ── J  pinky up + J curve motion ────────────────────────────
+'J': svg(`
+  <rect x="20" y="64" width="60" height="44" rx="14" ${sw}/>
+  <rect x="22" y="50" width="46" height="22" rx="9" ${sw}/>
+  <path d="M24,50 Q24,34 34,34 Q44,34 44,50" ${sw}/>
+  <path d="M38,48 Q38,30 48,30 Q58,30 58,48" ${sw}/>
+  <rect x="12" y="72" width="18" height="26" rx="9" ${th}/>
+  <rect x="64" y="12" width="13" height="54" rx="6.5" ${sw}/>
+  <path d="M77,16 Q92,16 92,32 Q92,54 70,60"
+        stroke="#222" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="none"/>
+  <polyline points="64,56 70,60 65,65"
+        stroke="#222" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+`),
 
-'K': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L70,115 C76,115 80,111 80,105 L80,72 L78,72 L78,15 C78,10 74,6 69,6 C64,6 60,10 60,15 L60,72 L57,72 L57,18 C57,13 53,9 48,9 C43,9 39,13 39,18 L39,55 L32,65 C28,70 32,80 40,82 L40,115 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="39" x2="60" y1="55" y2="40" stroke-width="3"/>`,
+// ── K  index+middle up, thumb between ──────────────────────
+'K': svg(`
+  <rect x="20" y="72" width="60" height="38" rx="12" ${sw}/>
+  <rect x="22" y="14" width="13" height="62" rx="6.5" ${sw}/>
+  <line x1="28" y1="46" x2="28" y2="50" ${ln}/>
+  <rect x="40" y="22" width="13" height="56" rx="6.5" ${sw} transform="rotate(-15,46,72)"/>
+  <ellipse cx="62" cy="73" rx="9" ry="8" ${sw}/>
+  <ellipse cx="73" cy="75" rx="8" ry="7" ${sw}/>
+  <path d="M26,64 Q38,54 46,66" stroke="#222" fill="white" stroke-width="10" stroke-linecap="round"/>
+  <path d="M26,64 Q38,54 46,66" ${ln}/>
+`),
 
-'L': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M40,115 L70,115 C76,115 80,111 80,105 L80,72 L78,72 L78,20 C78,15 74,11 69,11 C64,11 60,15 60,20 L60,72 L15,65 C10,64 8,56 12,52 C16,48 24,52 30,55 L60,72 L60,105 C60,111 54,115 48,115 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="60" x2="15" y1="72" y2="65"/>`,
+// ── L  index up, thumb horizontal ──────────────────────────
+'L': svg(`
+  <rect x="20" y="72" width="60" height="38" rx="12" ${sw}/>
+  <rect x="22" y="12" width="13" height="64" rx="6.5" ${sw}/>
+  <line x1="28" y1="42" x2="28" y2="46" ${ln}/>
+  <ellipse cx="46" cy="73" rx="9" ry="8" ${sw}/>
+  <ellipse cx="57" cy="72" rx="9" ry="8" ${sw}/>
+  <ellipse cx="68" cy="74" rx="8" ry="7" ${sw}/>
+  <rect x="14" y="70" width="46" height="13" rx="6.5" ${sw}/>
+`),
 
-'M': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M25,115 L75,115 C81,115 85,111 85,105 L85,72 L75,72 L75,40 C75,35 71,31 66,31 C61,31 57,35 57,40 L57,72 L53,72 L53,35 C53,30 49,26 44,26 C39,26 35,30 35,35 L35,72 L31,72 L31,40 C31,35 27,31 22,31 C17,31 13,35 13,40 L13,105 Z"/>` +
-    `<path stroke="${STROKE_COLOR}" fill="none" d="M13,72 Q49,85 85,72"/>`,
+// ── M  three fingers over tucked thumb ──────────────────────
+'M': svg(`
+  <rect x="18" y="68" width="64" height="42" rx="14" ${sw}/>
+  <rect x="20" y="48" width="15" height="30" rx="7" ${sw}/>
+  <rect x="37" y="44" width="15" height="32" rx="7" ${sw}/>
+  <rect x="54" y="46" width="15" height="30" rx="7" ${sw}/>
+  <ellipse cx="74" cy="70" rx="8"  ry="8"  ${sw}/>
+  <rect x="22" y="78" width="38" height="14" rx="7" ${sw}/>
+`),
 
-'N': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M25,115 L72,115 C77,115 81,111 81,105 L81,72 L71,72 L71,40 C71,35 67,31 62,31 C57,31 53,35 53,40 L53,72 L49,72 L49,35 C49,30 45,26 40,26 C35,26 31,30 31,35 L31,72 L18,88 L25,105 Z"/>` +
-    `<path stroke="${STROKE_COLOR}" fill="none" d="M31,72 Q56,85 81,72"/>`,
+// ── N  two fingers over tucked thumb ────────────────────────
+'N': svg(`
+  <rect x="18" y="68" width="64" height="42" rx="14" ${sw}/>
+  <rect x="22" y="48" width="15" height="28" rx="7" ${sw}/>
+  <rect x="40" y="44" width="15" height="32" rx="7" ${sw}/>
+  <ellipse cx="62" cy="70" rx="9"  ry="8"  ${sw}/>
+  <ellipse cx="73" cy="72" rx="8"  ry="7"  ${sw}/>
+  <rect x="24" y="78" width="34" height="13" rx="6" ${sw}/>
+`),
 
-'O': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M50,115 C30,115 15,100 15,80 C15,60 30,45 50,45 C70,45 85,60 85,80 C85,100 70,115 50,115 Z"/>` +
-    `<circle fill="#0f172a" cx="50" cy="80" r="18"/>`,
+// ── O  fingers+thumb form a circle ──────────────────────────
+'O': svg(`
+  <path d="M50,18 Q82,18 82,60 Q82,104 50,104 Q18,104 18,60 Q18,18 50,18 Z" ${sw}/>
+  <path d="M50,34 Q66,34 66,60 Q66,88 50,88 Q34,88 34,60 Q34,34 50,34 Z" fill="white" stroke="none"/>
+  <rect x="36" y="96" width="28" height="20" rx="8" ${sw}/>
+`),
 
-'P': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,15 L70,15 C76,15 80,19 80,25 L80,55 L78,55 L78,105 C78,110 74,114 69,114 C64,114 60,110 60,105 L60,55 L57,55 L57,95 C57,100 53,104 48,104 C43,104 39,100 39,95 L39,55 C34,50 31,45 28,40 L28,25 C28,19 32,15 35,15 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="60" x2="39" y1="55" y2="70" stroke-width="3"/>`,
+// ── P  like K, pointing down ────────────────────────────────
+'P': svg(`
+  <rect x="22" y="22" width="40" height="28" rx="12" ${sw}/>
+  <rect x="24" y="44" width="13" height="56" rx="6.5" ${sw}/>
+  <rect x="40" y="42" width="13" height="52" rx="6.5" ${sw} transform="rotate(12,46,70)"/>
+  <ellipse cx="60" cy="32" rx="9"  ry="8" ${sw}/>
+  <ellipse cx="70" cy="30" rx="8"  ry="7" ${sw}/>
+  <path d="M26,24 Q30,16 38,20" ${ln}/>
+`),
 
-'Q': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,15 L65,15 C71,15 75,19 75,25 L75,60 L95,60 C99,60 102,63 102,67 C102,71 99,74 95,74 L75,74 L75,95 C75,101 71,105 65,105 L65,30 C65,24 61,20 56,20 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="75" x2="95" y1="67" y2="67"/>`,
+// ── Q  index+thumb pointing down ────────────────────────────
+'Q': svg(`
+  <rect x="20" y="22" width="38" height="26" rx="12" ${sw}/>
+  <rect x="26" y="42" width="13" height="54" rx="6.5" ${sw}/>
+  <rect x="14" y="60" width="18" height="40" rx="9" ${sw}/>
+  <ellipse cx="52" cy="31" rx="9"  ry="8" ${sw}/>
+  <ellipse cx="63" cy="29" rx="9"  ry="8" ${sw}/>
+  <ellipse cx="73" cy="31" rx="8"  ry="7" ${sw}/>
+`),
 
-'R': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,72 L75,30 C74,25 70,22 65,22 C60,22 57,25 58,30 L63,72 L50,72 L45,30 C44,25 40,22 35,22 C30,22 27,25 28,30 L33,72 L23,72 C18,72 15,76 15,80 L15,105 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="45" x2="65" y1="45" y2="40" stroke-width="2"/>`,
+// ── R  index and middle crossed ─────────────────────────────
+'R': svg(`
+  <rect x="20" y="72" width="60" height="38" rx="12" ${sw}/>
+  <rect x="28" y="14" width="13" height="62" rx="6.5" ${sw} transform="rotate(10,34,74)"/>
+  <rect x="46" y="14" width="13" height="62" rx="6.5" ${sw} transform="rotate(-10,52,74)"/>
+  <ellipse cx="66" cy="73" rx="8"  ry="7" ${sw}/>
+  <ellipse cx="75" cy="75" rx="7"  ry="6" ${sw}/>
+  <rect x="14" y="78" width="20" height="12" rx="6" ${sw}/>
+`),
 
-'S': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,72 L74,72 L74,45 C74,40 70,36 65,36 C60,36 56,40 56,45 L56,72 L52,72 L52,43 C52,38 48,34 43,34 C38,34 34,38 34,43 L34,72 L31,72 L31,45 C31,40 27,36 22,36 C17,36 13,40 13,45 L13,105 Z"/>` +
-    `<path fill="rgba(0,0,0,0.2)" d="M13,65 Q46,55 80,65 L80,75 Q46,65 13,75 Z"/>`,
+// ── S  fist, thumb across knuckles ──────────────────────────
+'S': svg(`
+  <rect x="18" y="62" width="64" height="48" rx="14" ${sw}/>
+  <rect x="20" y="48" width="60" height="22" rx="10" ${sw}/>
+  <path d="M22,48 Q22,30 32,30 Q42,30 42,48" ${sw}/>
+  <path d="M36,46 Q36,26 46,26 Q56,26 56,46" ${sw}/>
+  <path d="M50,47 Q50,28 60,28 Q70,28 70,47" ${sw}/>
+  <path d="M63,50 Q63,35 72,35 Q80,35 80,50" ${sw}/>
+  <rect x="18" y="74" width="48" height="14" rx="7" ${sw}/>
+`),
 
-'T': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,72 L74,72 L74,45 C74,40 70,36 65,36 C60,36 56,40 56,45 L56,72 L52,72 L52,43 C52,38 48,34 43,34 C38,34 34,38 34,43 L34,72 L31,72 L31,45 C31,40 27,36 22,36 C17,36 13,40 13,45 L13,105 Z"/>` +
-    `<path fill="rgba(0,0,0,0.2)" d="M34,65 Q50,55 65,65 L65,75 Q50,65 34,75 Z"/>` +
-    `<rect fill="url(#hg-gold)" x="44" y="52" width="10" height="20" rx="5"/>`,
+// ── T  thumb between index and middle ───────────────────────
+'T': svg(`
+  <rect x="18" y="62" width="64" height="48" rx="14" ${sw}/>
+  <rect x="20" y="48" width="60" height="22" rx="10" ${sw}/>
+  <path d="M22,48 Q22,30 32,30 Q42,30 42,48" ${sw}/>
+  <path d="M36,46 Q36,26 46,26 Q56,26 56,46" ${sw}/>
+  <path d="M50,47 Q50,28 60,28 Q70,28 70,47" ${sw}/>
+  <path d="M63,50 Q63,35 72,35 Q80,35 80,50" ${sw}/>
+  <rect x="28" y="44" width="20" height="26" rx="9" ${sw}/>
+`),
 
-'U': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L75,115 C81,115 85,111 85,105 L85,72 L78,72 L78,20 C78,15 74,11 69,11 C64,11 60,15 60,20 L60,72 L56,72 L56,20 C56,15 52,11 47,11 C42,11 38,15 38,20 L38,72 L25,85 L35,115 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="58" x2="58" y1="20" y2="72"/>`,
+// ── U  index + middle up together ───────────────────────────
+'U': svg(`
+  <rect x="20" y="72" width="60" height="38" rx="12" ${sw}/>
+  <rect x="28" y="12" width="13" height="64" rx="6.5" ${sw}/>
+  <rect x="44" y="12" width="13" height="64" rx="6.5" ${sw}/>
+  <line x1="34" y1="42" x2="34" y2="46" ${ln}/>
+  <line x1="50" y1="42" x2="50" y2="46" ${ln}/>
+  <ellipse cx="64" cy="73" rx="9"  ry="8" ${sw}/>
+  <ellipse cx="74" cy="75" rx="7"  ry="6" ${sw}/>
+  <rect x="14" y="78" width="20" height="12" rx="6" ${sw}/>
+`),
 
-'V': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L75,115 C81,115 85,111 85,105 L85,72 L78,72 L100,25 C102,20 98,15 93,18 L70,72 L60,72 L38,18 C35,14 30,18 32,22 L55,72 L25,85 L35,115 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="55" x2="38" y1="72" y2="25"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="75" x2="95" y1="72" y2="25"/>`,
+// ── V  peace / victory ──────────────────────────────────────
+'V': svg(`
+  <rect x="20" y="74" width="60" height="36" rx="12" ${sw}/>
+  <rect x="22" y="12" width="13" height="66" rx="6.5" ${sw} transform="rotate(-8,28,76)"/>
+  <rect x="54" y="12" width="13" height="66" rx="6.5" ${sw} transform="rotate(8,60,76)"/>
+  <line x1="28" y1="40" x2="26" y2="44" ${ln}/>
+  <line x1="62" y1="40" x2="64" y2="44" ${ln}/>
+  <ellipse cx="48" cy="74" rx="7"  ry="6" ${sw}/>
+  <ellipse cx="62" cy="73" rx="8"  ry="7" ${sw}/>
+  <path d="M14" fill="none"/>
+  <rect x="12" y="80" width="18" height="12" rx="6" ${sw}/>
+`),
 
-'W': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M25,115 L85,115 C91,115 95,111 95,105 L95,72 L105,25 L90,20 L75,72 L65,72 L65,15 L50,15 L50,72 L40,72 L25,20 L10,25 L25,72 L25,105 Z"/>`,
+// ── W  three fingers spread ──────────────────────────────────
+'W': svg(`
+  <rect x="16" y="76" width="68" height="34" rx="12" ${sw}/>
+  <rect x="18" y="10" width="13" height="70" rx="6.5" ${sw} transform="rotate(-10,24,78)"/>
+  <rect x="42" y="8"  width="13" height="72" rx="6.5" ${sw}/>
+  <rect x="68" y="10" width="13" height="70" rx="6.5" ${sw} transform="rotate(10,74,78)"/>
+  <line x1="24" y1="36" x2="22" y2="40" ${ln}/>
+  <line x1="48" y1="34" x2="48" y2="38" ${ln}/>
+  <line x1="72" y1="36" x2="74" y2="40" ${ln}/>
+  <ellipse cx="60" cy="75" rx="8" ry="6" ${sw}/>
+  <rect x="10" y="82" width="16" height="12" rx="6" ${sw}/>
+`),
 
-'X': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L70,115 C76,115 80,111 80,105 L80,72 L74,72 L74,45 C74,40 70,36 65,36 C60,36 56,40 56,45 L56,72 L52,72 L52,43 C52,38 48,34 43,34 C38,34 34,38 34,43 L34,72 L55,15 C58,10 65,13 65,18 L55,45 L35,115 Z"/>`,
+// ── X  index hooked, crooked ────────────────────────────────
+'X': svg(`
+  <rect x="20" y="72" width="60" height="38" rx="12" ${sw}/>
+  <path d="M36,72 L36,46 Q36,24 52,24 Q66,24 66,42"
+        stroke="#222" fill="white" stroke-width="14" stroke-linecap="round"/>
+  <path d="M36,72 L36,46 Q36,24 52,24 Q66,24 66,42"
+        stroke="white" fill="none" stroke-width="7" stroke-linecap="round"/>
+  <path d="M36,72 L36,46 Q36,24 52,24 Q66,24 66,42" ${ln}/>
+  <ellipse cx="58" cy="72" rx="9"  ry="8" ${sw}/>
+  <ellipse cx="68" cy="74" rx="8"  ry="7" ${sw}/>
+  <ellipse cx="77" cy="76" rx="7"  ry="6" ${sw}/>
+  <rect x="14" y="78" width="20" height="12" rx="6" ${sw}/>
+`),
 
-'Y': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L70,115 C76,115 80,111 80,105 L80,72 L95,30 C98,25 90,20 85,25 L70,72 L40,72 L15,40 C10,35 5,45 10,50 L40,72 L40,115 Z"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="15" x2="40" y1="40" y2="72"/>` +
-    `<line stroke="${STROKE_COLOR}" x1="95" x2="70" y1="30" y2="72"/>`,
+// ── Y  thumb + pinky extended (shaka) ───────────────────────
+'Y': svg(`
+  <rect x="20" y="64" width="60" height="46" rx="14" ${sw}/>
+  <rect x="24" y="50" width="42" height="22" rx="9" ${sw}/>
+  <path d="M26,50 Q26,34 35,34 Q44,34 44,50" ${sw}/>
+  <path d="M40,48 Q40,30 49,30 Q58,30 58,48" ${sw}/>
+  <rect x="66" y="12" width="13" height="56" rx="6.5" ${sw}/>
+  <line x1="72" y1="42" x2="72" y2="46" ${ln}/>
+  <rect x="6"  y="60" width="24" height="14" rx="7" ${sw}/>
+`),
 
-'Z': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L65,115 C72,115 78,111 78,105 L78,72 L74,72 L74,20 C74,15 70,11 65,11 C60,11 56,15 56,20 L56,72 L25,85 L35,115 Z"/>` +
-    `<path filter="url(#glow)" stroke="#fbbf24" stroke-width="3" d="M30,15 L80,15 L30,55 L80,55"/>` +
-    `<polygon fill="#fbbf24" points="75,55 82,50 82,60"/>`,
+// ── Z  index up, traces Z in air ────────────────────────────
+'Z': svg(`
+  <rect x="20" y="72" width="60" height="38" rx="12" ${sw}/>
+  <rect x="22" y="12" width="13" height="64" rx="6.5" ${sw}/>
+  <line x1="28" y1="42" x2="28" y2="46" ${ln}/>
+  <ellipse cx="46" cy="73" rx="9"  ry="8" ${sw}/>
+  <ellipse cx="57" cy="72" rx="8"  ry="8" ${sw}/>
+  <ellipse cx="68" cy="74" rx="7"  ry="7" ${sw}/>
+  <rect x="12" y="78" width="20" height="12" rx="6" ${sw}/>
+  <path d="M44,22 L66,22 L44,42 L66,42"
+        stroke="#555" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="62,38 66,42 62,46"
+        stroke="#555" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+`),
 
-// 0-9 use simplified silhouette variations
-'0': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M50,115 C30,115 15,100 15,80 C15,60 30,45 50,45 C70,45 85,60 85,80 C85,100 70,115 50,115 Z"/>` + `<circle fill="#0f172a" cx="50" cy="80" r="18"/>`,
+// Numbers
+'0': svg(`
+  <path d="M50,18 Q84,18 84,62 Q84,106 50,106 Q16,106 16,62 Q16,18 50,18 Z" ${sw}/>
+  <path d="M50,36 Q66,36 66,62 Q66,90 50,90 Q34,90 34,62 Q34,36 50,36 Z" fill="white" stroke="none"/>
+  <rect x="36" y="98" width="28" height="18" rx="8" ${sw}/>
+`),
 
-'1': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M40,115 L70,115 C76,115 80,111 80,105 L80,72 L78,72 L78,15 C78,10 74,6 69,6 C64,6 60,10 60,15 L60,105 Z"/>`,
+'1': svg(`
+  <rect x="20" y="72" width="60" height="38" rx="12" ${sw}/>
+  <rect x="38" y="10" width="13" height="66" rx="6.5" ${sw}/>
+  <line x1="44" y1="40" x2="44" y2="44" ${ln}/>
+  <ellipse cx="28" cy="73" rx="9" ry="8" ${sw}/>
+  <ellipse cx="62" cy="72" rx="8" ry="7" ${sw}/>
+  <ellipse cx="72" cy="74" rx="7" ry="6" ${sw}/>
+`),
 
-'2': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L75,115 C81,115 85,111 85,105 L85,72 L95,20 L80,15 L60,72 L50,72 L40,15 L25,20 L55,72 L25,85 L35,115 Z"/>`,
+'2': svg(`
+  <rect x="20" y="74" width="60" height="36" rx="12" ${sw}/>
+  <rect x="28" y="12" width="13" height="66" rx="6.5" ${sw}/>
+  <rect x="44" y="12" width="13" height="66" rx="6.5" ${sw}/>
+  <ellipse cx="64" cy="74" rx="8" ry="7" ${sw}/>
+  <ellipse cx="74" cy="76" rx="7" ry="6" ${sw}/>
+`),
 
-'3': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M35,115 L70,115 C76,115 80,111 80,105 L80,72 L95,40 C98,35 90,30 85,35 L70,72 L60,72 L55,15 L40,15 L40,72 L35,72 L18,88 L35,115 Z"/>`,
+'3': svg(`
+  <rect x="16" y="76" width="68" height="34" rx="12" ${sw}/>
+  <rect x="18" y="10" width="13" height="70" rx="6.5" ${sw}/>
+  <rect x="40" y="8"  width="13" height="72" rx="6.5" ${sw}/>
+  <rect x="62" y="10" width="13" height="70" rx="6.5" ${sw}/>
+  <ellipse cx="78" cy="76" rx="6" ry="5" ${sw}/>
+`),
 
-'4': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M25,115 L85,115 C91,115 95,111 95,105 L95,72 L105,25 L90,20 L75,72 L65,72 L65,15 L50,15 L50,72 L40,72 L25,20 L10,25 L25,72 L25,105 Z"/>` + `<path fill="rgba(0,0,0,0.2)" d="M25,72 L95,72 L95,85 L25,85 Z"/>`,
+'?': svg(`
+  <text x="50" y="90" text-anchor="middle" font-size="80" font-family="Arial,sans-serif"
+        fill="#ddd" stroke="#ccc" stroke-width="1">?</text>
+`)
 
-'5': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M22,108 L74,108 C79,108 83,104 83,99 L83,68 L80,68 L80,22 C80,18 77,15 73,15 C69,15 67,18 67,22 L67,67 L64,67 L64,18 C64,14 61,11 57,11 C53,11 51,14 51,18 L51,67 L48,67 L48,22 C48,18 45,15 41,15 C37,15 35,18 35,22 L35,67 C23,74 18,34 16,44 C18,34 35,35 L35,67 Z"/>`,
-
-'6': DEFS + `/* 6-9 same as letters with touch indicators */` + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,15 L60,15 L60,105 Z"/>` + `<circle fill="#fbbf24" cx="70" cy="80" r="10"/>`,
-
-'7': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,15 L60,15 L60,105 Z"/>` + `<circle fill="#fbbf24" cx="55" cy="85" r="10"/>`,
-
-'8': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,15 L60,15 L60,105 Z"/>` + `<circle fill="#fbbf24" cx="42" cy="85" r="10"/>`,
-
-'9': DEFS + `<path filter="url(#ds)" fill="url(#hg)" d="M30,115 L70,115 C76,115 80,111 80,105 L80,15 L60,15 L60,105 Z"/>` + `<circle fill="#fbbf24" cx="34" cy="78" r="10"/>`,
-
-'?': DEFS + `<text x="50" y="85" text-anchor="middle" font-size="70" font-weight="bold" fill="url(#hg)">?</text>`
 };
 
 export const ASL_GRID_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
